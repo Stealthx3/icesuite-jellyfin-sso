@@ -1,0 +1,92 @@
+{
+  "realm": "icesuite-lab",
+  "enabled": true,
+  "loginTheme": "icesuite",
+  "accountTheme": "icesuite",
+  "emailTheme": "icesuite",
+  "roles": {
+    "realm": [
+      { "name": "jellyfin-user" },
+      { "name": "jellyfin-admin" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "jellyfin",
+      "name": "IceFin",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${JF_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "${JF_REDIRECT_BASE}/sso/OID/redirect/keycloak",
+        "${JF_REDIRECT_BASE}/sso/OID/r/keycloak"
+      ],
+      "webOrigins": ["${JF_REDIRECT_BASE}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${JF_REDIRECT_BASE}/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "lab-sso-early",
+      "enabled": true,
+      "email": "lab-sso-early@example.com",
+      "emailVerified": true,
+      "firstName": "Early",
+      "lastName": "Tester",
+      "credentials": [{ "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["jellyfin-user"]
+    },
+    {
+      "username": "lab-adopted",
+      "enabled": true,
+      "email": "lab-adopted@example.com",
+      "emailVerified": true,
+      "firstName": "Adopted",
+      "lastName": "Tester",
+      "credentials": [{ "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["jellyfin-user"]
+    },
+    {
+      "username": "lab-linker",
+      "enabled": true,
+      "email": "lab-linker@example.com",
+      "emailVerified": true,
+      "firstName": "Linker",
+      "lastName": "Tester",
+      "credentials": [{ "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["jellyfin-user"]
+    },
+    {
+      "username": "lab-sso-late",
+      "enabled": true,
+      "email": "lab-sso-late@example.com",
+      "emailVerified": true,
+      "firstName": "Late",
+      "lastName": "Tester",
+      "credentials": [{ "type": "password", "value": "${LAB_USER_PASSWORD}", "temporary": false }],
+      "realmRoles": ["jellyfin-user"]
+    }
+  ]
+}

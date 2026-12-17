@@ -452,3 +452,9 @@ $RECYCLE.BIN/
 
 # Local SDK container caches (scripts/dotnet.sh)
 .cache/
+
+# Lab: generated values, the private theme JAR and build outputs (never committed)
+docs/lab/.env
+docs/lab/keycloak/*.jar
+docs/lab/plugins/
+docs/lab/out/

@@ -1,0 +1,36 @@
+# Lab only: Keycloak (with the IceSuite theme) and Jellyfin, for the P2 gate. Not a deployment.
+# Values come from docs/lab/.env, which gate.sh writes in the guest (git-ignored, never committed).
+services:
+  keycloak:
+    build:
+      context: ./keycloak
+    command:
+      - start
+      - --optimized
+      - --import-realm
+      - --http-enabled=true
+      - --hostname=http://${LAB_HOST}:8080
+      - --spi-theme--default=icesuite
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      JF_CLIENT_SECRET: ${JF_CLIENT_SECRET}
+      JF_REDIRECT_BASE: http://${LAB_HOST}:8096
+      LAB_USER_PASSWORD: ${LAB_USER_PASSWORD}
+      ICESUITE_URL_FIN: http://${LAB_HOST}:8096
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./realm-icesuite-lab.json:/opt/keycloak/data/import/realm-icesuite-lab.json:ro
+
+  jellyfin:
+    image: ${JELLYFIN_IMAGE}
+    ports:
+      - "8096:8096"
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:
