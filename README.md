@@ -4,7 +4,8 @@
 > [9p4/jellyfin-plugin-sso](https://github.com/9p4/jellyfin-plugin-sso), for **Jellyfin 12.x on .NET 10**.
 > It keeps the original plug-in's ID and settings format, so existing settings and user links carry over.
 > Fixes from [K0lin's fork](https://github.com/K0lin/jellyfin-plugin-sso) are ported with credit; see
-> [CREDITS.md](CREDITS.md). Links and badges below still point at the original project.
+> [CREDITS.md](CREDITS.md). Upgrading, including one behaviour change for SSO-linked accounts without a
+> password: [docs/UPGRADING.md](docs/UPGRADING.md). Links and badges below still point at the original project.
 
 <p align="center">
 

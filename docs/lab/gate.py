@@ -163,6 +163,8 @@ def before():
     check("before: SSO sign-in adopts lab-adopted by name", status == 200, str(status))
     status, _ = password_login("lab-adopted", "")
     check("before (original): lab-adopted accepts the EMPTY password (the hole being fixed)", status == 200, str(status))
+    note("before: lab-adopted stands for a profile deliberately left without a password (shared or child profile) "
+         "that also has an SSO link; docs/UPGRADING.md covers what changes for it", "")
 
     # A local account with its own password, to be linked later through the self-service page.
     status, linker = request("POST", f"{JF}/Users/New", {"Name": "lab-linker-local", "Password": ENV["LAB_LOCAL_PASSWORD"]}, token=token)
@@ -200,6 +202,11 @@ def after():
         for label, pw in (("empty", ""), ("guessed", "password")):
             status, _ = password_login(user, pw)
             check(f"after: password sign-in to {user} refused ({label} password)", status == 401, str(status))
+
+    # The deliberately password-less profile now signs in through SSO instead (docs/UPGRADING.md).
+    status, adopted, _ = sso_sign_in("lab-adopted")
+    check("after: lab-adopted still signs in through Keycloak onto its own account",
+          status == 200 and adopted["User"]["Id"] == state["adopted"], str(status))
 
     # A new SSO user is created and sealed.
     status, late, _ = sso_sign_in("lab-sso-late")
