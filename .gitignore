@@ -449,3 +449,6 @@ $RECYCLE.BIN/
 ##
 .vscode/*
 .vscode
+
+# Local SDK container caches (scripts/dotnet.sh)
+.cache/
