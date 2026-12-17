@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SamlConfigs />
+  <OidConfigs>
+    <item>
+      <key>
+        <string>keycloak</string>
+      </key>
+      <value>
+        <PluginConfiguration>
+          <OidEndpoint>https://sso.example.com/realms/icesuite-lab</OidEndpoint>
+          <OidClientId>jellyfin</OidClientId>
+          <OidSecret>PLACEHOLDER-SECRET</OidSecret>
+          <Enabled>true</Enabled>
+          <EnableAuthorization>true</EnableAuthorization>
+          <EnableAllFolders>true</EnableAllFolders>
+          <EnabledFolders />
+          <AdminRoles>
+            <string>jellyfin-admin</string>
+          </AdminRoles>
+          <Roles>
+            <string>jellyfin-user</string>
+            <string>jellyfin-admin</string>
+          </Roles>
+          <EnableFolderRoles>false</EnableFolderRoles>
+          <EnableLiveTvRoles>false</EnableLiveTvRoles>
+          <EnableLiveTv>false</EnableLiveTv>
+          <EnableLiveTvManagement>false</EnableLiveTvManagement>
+          <LiveTvRoles />
+          <LiveTvManagementRoles />
+          <FolderRoleMappings />
+          <RoleClaim>realm_access.roles</RoleClaim>
+          <OidScopes />
+          <DefaultProvider />
+          <PortOverride xsi:nil="true" />
+          <NewPath>true</NewPath>
+          <CanonicalLinks>
+            <item>
+              <key>
+                <string>lab-sso-early</string>
+              </key>
+              <value>
+                <guid>6ff74039-1ce5-403f-b4e0-8e3382f4d298</guid>
+              </value>
+            </item>
+            <item>
+              <key>
+                <string>lab-adopted</string>
+              </key>
+              <value>
+                <guid>b23faec6-f590-4a2a-9ec0-5960727e69f2</guid>
+              </value>
+            </item>
+          </CanonicalLinks>
+          <DefaultUsernameClaim>preferred_username</DefaultUsernameClaim>
+          <DisableHttps>true</DisableHttps>
+          <DisablePushedAuthorization>true</DisablePushedAuthorization>
+          <DoNotValidateEndpoints>false</DoNotValidateEndpoints>
+          <DoNotValidateIssuerName>false</DoNotValidateIssuerName>
+          <DoNotLoadProfile>false</DoNotLoadProfile>
+        </PluginConfiguration>
+      </value>
+    </item>
+  </OidConfigs>
+</PluginConfiguration>

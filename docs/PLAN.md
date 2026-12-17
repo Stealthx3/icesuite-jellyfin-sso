@@ -64,7 +64,7 @@ Not in scope: the plug-in template (P1), the deployment repository (P3), CI on G
 - **A2:** only the two named fixes are ported now; K0lin's other 5.x work (redesigned UI, i18n, scope
   overrides, content-download permission, RBAC evaluator refactor) is out of P2 and goes to forkkit's
   `watch` list.
-- **A3:** the "original settings file" for the gate is one written by upstream 4.0.0.4 on Jellyfin 10.11,
+- **A3 (done 17 Dec):** the "original settings file" for the gate is one written by upstream 4.0.0.4 on Jellyfin 10.11,
   produced in the lab, plus a hand-made fixture of the same shape for unit tests.
 - **A4:** Jellyfin 12's account-data migration from 10.11 is Jellyfin's own; the lab uses it as a real
   user would.

@@ -61,11 +61,11 @@ def wait_for(url, seconds=300):
     deadline = time.time() + seconds
     while time.time() < deadline:
         try:
-            urllib.request.urlopen(url, timeout=5)
-            return True
-        except urllib.error.HTTPError:
+            # Jellyfin 12 serves an HTML "starting up" page with 200 while it migrates; wait for JSON.
+            json.loads(urllib.request.urlopen(url, timeout=5).read())
             return True
         except Exception:
+            # Includes 503 while Jellyfin is still loading.
             time.sleep(3)
     return False
 

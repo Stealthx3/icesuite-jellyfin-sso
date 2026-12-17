@@ -30,3 +30,8 @@ _Standard: VM-LAB-STANDARD v1.4 (vendored in `docs/standards/`) · Created 2026-
 - none
 
 ## Log
+- 2026-12-17: `lab-jfsso-main` created and provisioned (snapshot `provisioned`). P2 gate run: 12/12 before, 18/18
+  after (`docs/lab/EVIDENCE-2026-12-17.md`). Stack removed and guest shut down. The owner clarified the same day
+  that the three-guest limit counts IceSuite guests only. Quirks: the SSH agent refused to sign, so the run used
+  `SSH_AUTH_SOCK=` (key file); Jellyfin 12 answers 200 with an HTML "starting up" page during migrations, so
+  `gate.py` waits for JSON.
