@@ -71,7 +71,7 @@ def wait_for(url, seconds=300):
 
 
 def password_login(username, password):
-    return request("POST", f"{JF}/Users/AuthenticateByName", {"Username": username, "Pw": password})
+    return request("POST", f"{JF}/Users/AuthenticateByName", {"Username": username, "Pw": password})  # pii-scan: allow (Jellyfin API route, not a home path)
 
 
 def admin_token():
@@ -157,7 +157,7 @@ def before():
     note("before (original): empty-password sign-in to SSO-created lab-sso-early", f"HTTP {status}")
 
     # A local account with no password, adopted by name at its first SSO sign-in.
-    status, adopted = request("POST", f"{JF}/Users/New", {"Name": "lab-adopted"}, token=token)
+    status, adopted = request("POST", f"{JF}/Users/New", {"Name": "lab-adopted"}, token=token)  # pii-scan: allow (API route)
     check("before: local account lab-adopted created without a password", status == 200, str(status))
     status, _, _ = sso_sign_in("lab-adopted")
     check("before: SSO sign-in adopts lab-adopted by name", status == 200, str(status))
@@ -167,7 +167,7 @@ def before():
          "that also has an SSO link; docs/UPGRADING.md covers what changes for it", "")
 
     # A local account with its own password, to be linked later through the self-service page.
-    status, linker = request("POST", f"{JF}/Users/New", {"Name": "lab-linker-local", "Password": ENV["LAB_LOCAL_PASSWORD"]}, token=token)
+    status, linker = request("POST", f"{JF}/Users/New", {"Name": "lab-linker-local", "Password": ENV["LAB_LOCAL_PASSWORD"]}, token=token)  # pii-scan: allow (API route)
     check("before: local account lab-linker-local created", status == 200, str(status))
 
     save("before.json", {"early": early["User"]["Id"], "adopted": adopted["Id"], "linker": linker["Id"], "results": results})

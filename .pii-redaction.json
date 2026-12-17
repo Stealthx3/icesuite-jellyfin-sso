@@ -1,0 +1,29 @@
+{
+  "publicIdentity": {
+    "name": "Stealthx3",
+    "handle": "Stealthx3",
+    "email": "6005279+Stealthx3@users.noreply.github.com"
+  },
+  "allow": [
+    "and",
+    "contact@ersei.net",
+    "jellyfin_admins@idm.example.com",
+    "jellyfin_users@idm.example.com",
+    "a.emby-button.home",
+    "getty@tty1.service",
+    "serial-getty@ttyS0.service",
+    "2.0.1.0", "3.1.0.0", "3.1.0.1", "3.2.0.0", "3.3.0.0", "3.4.0.0", "3.5.0.0", "3.5.1.0", "3.5.1.1",
+    "3.5.2.0", "3.5.2.1", "3.5.2.2", "3.5.2.3", "3.5.2.4", "3.5.3.0", "4.0.0.4"
+  ],
+  "allowReasons": {
+    "and": "The English word; a stray entry in the local identity file's discovered names matches it everywhere. Not a name.",
+    "contact@ersei.net": "Upstream (9p4/jellyfin-plugin-sso) maintainer's published contact address in CONDUCT.md and CONTRIBUTING.md; upstream-authored.",
+    "jellyfin_admins@idm.example.com": "Upstream providers.md example group claim on an example.com subdomain; upstream-authored.",
+    "jellyfin_users@idm.example.com": "Upstream providers.md example group claim on an example.com subdomain; upstream-authored.",
+    "a.emby-button.home": "CSS selector in upstream linking.html, not a host name; upstream-authored.",
+    "getty@tty1.service": "systemd unit name in scripts/lab.sh, verbatim from the VM Lab Standard; not an email.",
+    "serial-getty@ttyS0.service": "systemd unit name in scripts/lab.sh, verbatim from the VM Lab Standard; not an email.",
+    "2.0.1.0 … 4.0.0.4": "Plug-in version numbers (build.yaml changelog, docs), not IP addresses."
+  },
+  "skip": []
+}
