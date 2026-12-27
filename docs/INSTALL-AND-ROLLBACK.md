@@ -75,13 +75,13 @@ Before installing:
 
 Record the result here, with no server names, addresses or account names. The first public release waits for it.
 
-| Check | Result |
-| --- | --- |
-| Jellyfin version, and the `SSO-Auth.dll` SHA-256 of the build installed | |
-| SSO sign-in through the identity provider in a real browser lands on the same account as before | |
-| Existing links survived (Dashboard → the user's linking page) | |
-| The local administrator signs in with its password | |
-| An SSO-linked account without a password can't sign in with an empty password | |
-| Self-service linking of a local account works (the linking page) | |
-| Anything unexpected in Jellyfin's log | |
-| Date, and who ran it | |
+| Check                                                                                           | Result |
+| ----------------------------------------------------------------------------------------------- | ------ |
+| Jellyfin version, and the `SSO-Auth.dll` SHA-256 of the build installed                         |        |
+| SSO sign-in through the identity provider in a real browser lands on the same account as before |        |
+| Existing links survived (Dashboard → the user's linking page)                                   |        |
+| The local administrator signs in with its password                                              |        |
+| An SSO-linked account without a password can't sign in with an empty password                   |        |
+| Self-service linking of a local account works (the linking page)                                |        |
+| Anything unexpected in Jellyfin's log                                                           |        |
+| Date, and who ran it                                                                            |        |
