@@ -21,15 +21,15 @@ Not in scope: the plug-in template (P1), the deployment repository (P3), CI on G
 
 ## Steps
 
-| # | Step | Done when |
-| --- | --- | --- |
-| 1 | Read the plan, upstream and K0lin's fork; write this plan and `DECISIONS.md` | Both committed |
-| 2 | Retarget to `net10.0`, Jellyfin 12.x packages, `targetAbi` 12; add a test project | Builds clean; tests pass in the .NET 10 SDK container |
-| 3 | Port K0lin's linking-header fix | The linking page and bundled client send `Authorization`; a test checks the generated page |
-| 4 | Port K0lin's password seal (creation, login, start-up sweep) | K0lin's tests for it, adapted, pass |
-| 5 | Settings compatibility | A settings file in the original plug-in's format deserialises unchanged and round-trips byte-for-byte in meaning; the plug-in ID is unchanged |
-| 6 | Lab check (P2 gate evidence) | See the lab test plan below; evidence in `docs/lab/` |
-| 7 | Park the P2 gate for the owner; report | Gate in `SITTING-QUEUE.md`; report sent |
+| #   | Step                                                                              | Done when                                                                                                                                     |
+| --- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Read the plan, upstream and K0lin's fork; write this plan and `DECISIONS.md`      | Both committed                                                                                                                                |
+| 2   | Retarget to `net10.0`, Jellyfin 12.x packages, `targetAbi` 12; add a test project | Builds clean; tests pass in the .NET 10 SDK container                                                                                         |
+| 3   | Port K0lin's linking-header fix                                                   | The linking page and bundled client send `Authorization`; a test checks the generated page                                                    |
+| 4   | Port K0lin's password seal (creation, login, start-up sweep)                      | K0lin's tests for it, adapted, pass                                                                                                           |
+| 5   | Settings compatibility                                                            | A settings file in the original plug-in's format deserialises unchanged and round-trips byte-for-byte in meaning; the plug-in ID is unchanged |
+| 6   | Lab check (P2 gate evidence)                                                      | See the lab test plan below; evidence in `docs/lab/`                                                                                          |
+| 7   | Park the P2 gate for the owner; report                                            | Gate in `SITTING-QUEUE.md`; report sent                                                                                                       |
 
 ## Test plan
 

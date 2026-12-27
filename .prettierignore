@@ -1,1 +1,3 @@
 *.min.js
+# Copies of the owner's standards, kept byte-for-byte as their masters
+docs/standards/
