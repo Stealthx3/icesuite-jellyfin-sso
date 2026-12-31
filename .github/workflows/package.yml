@@ -16,6 +16,8 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-24.04
+    outputs:
+      zip: ${{ steps.pack.outputs.zip }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
@@ -32,6 +34,7 @@ jobs:
           echo "channel=$ch" >>"$GITHUB_OUTPUT"
           echo "plugin_version=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}.$four" >>"$GITHUB_OUTPUT"
       - name: Build, test and pack
+        id: pack
         env:
           PV: ${{ steps.v.outputs.plugin_version }}
           CH: ${{ steps.v.outputs.channel }}
@@ -56,8 +59,31 @@ jobs:
           (cd "$pkg" && zip -q "$GITHUB_WORKSPACE/dist/$zip" ./*)
           (cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
           unzip -l "dist/$zip"
+          echo "zip=$zip" >>"$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: jellyfin-plugin
           path: dist/
           if-no-files-found: error
+
+  install:
+    # The packed zip, installed from a throwaway plug-in channel on a real Jellyfin 12 server.
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: Stealthx3/icesuite-release
+          ref: e8be82a07467cda901b5dec782cab512f211342f
+          path: icesuite-release
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: jellyfin-plugin
+          path: dist
+      - name: Install on Jellyfin 12
+        env:
+          ZIP: ${{ needs.package.outputs.zip }}
+          V: ${{ inputs.version }}
+          CH: ${{ contains(inputs.version, '-beta.') && 'beta' || 'alpha' }}
+        run: icesuite-release/tools/test-jellyfin-install.sh "dist/$ZIP" "$V" 505ce9d1-d916-42fa-86ca-673ef241d7df "IceSuite SSO ($CH)"
