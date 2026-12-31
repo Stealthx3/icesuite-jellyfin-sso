@@ -1,0 +1,63 @@
+# Builds the Jellyfin plug-in zip for IceSuite's test channel (alpha or beta), by hand only.
+# The zip holds exactly the artifacts build.yaml lists (the three DLLs the lab gate installs) plus a meta.json.
+# Nothing here publishes: the coordinator downloads the artifact and publishes it with icesuite-release's tool.
+name: Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Test-channel version, e.g. 6.0.0-beta.1 (alpha N -> X.Y.Z.N, beta N -> X.Y.Z.(100+N))"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Version
+        id: v
+        env:
+          V: ${{ inputs.version }}
+        run: |
+          [[ "$V" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)-(alpha|beta)\.([0-9]{1,2})$ ]] || { echo "bad version: $V" >&2; exit 1; }
+          n=$((10#${BASH_REMATCH[5]})); (( n >= 1 && n <= 99 )) || { echo "pre-release number must be 1-99" >&2; exit 1; }
+          ch=${BASH_REMATCH[4]}; four=$([ "$ch" = alpha ] && echo $n || echo $((100 + n)))
+          echo "channel=$ch" >>"$GITHUB_OUTPUT"
+          echo "plugin_version=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}.$four" >>"$GITHUB_OUTPUT"
+      - name: Build, test and pack
+        env:
+          PV: ${{ steps.v.outputs.plugin_version }}
+          CH: ${{ steps.v.outputs.channel }}
+          V: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          dotnet test -nologo
+          out=$RUNNER_TEMP/publish; pkg=$RUNNER_TEMP/pkg; rm -rf "$out" "$pkg"; mkdir -p "$pkg" dist
+          dotnet publish SSO-Auth/SSO-Auth.csproj -c Release -o "$out" -nologo \
+            -p:Version="$PV" -p:AssemblyVersion="$PV" -p:FileVersion="$PV"
+          for f in $(sed -n '/^artifacts:/,/^[a-z]/s/^  - "\(.*\)"$/\1/p' build.yaml); do cp "$out/$f" "$pkg/"; done
+          [ "$(ls "$pkg" | wc -l)" -eq 3 ] || { echo "expected build.yaml's 3 artifacts" >&2; ls "$pkg"; exit 1; }
+          label=$([ "$CH" = beta ] && echo "beta" || echo "alpha")
+          jq -n --arg v "$PV" --arg ts "$(date -u +%FT%TZ)" --arg label "$label" --arg sv "$V" '{
+            guid: "505ce9d1-d916-42fa-86ca-673ef241d7df", name: ("IceSuite SSO (" + $label + ")"), version: $v,
+            targetAbi: "12.0.0.0", timestamp: $ts, category: "Authentication", owner: "IceSuite",
+            description: ("IceSuite fork of the Jellyfin SSO plug-in, " + $label + " build " + $sv + ". Not for daily use."),
+            overview: "Sign in to Jellyfin through an SSO provider (OpenID Connect or SAML). Jellyfin 12.",
+            changelog: ("IceSuite SSO " + $sv + " (" + $label + "): Jellyfin 12 and .NET 10; account linking sends the current Authorization header; SSO-linked accounts without a stored password are sealed.") }' \
+            > "$pkg/meta.json"
+          zip="icesuite-jellyfin-sso_${PV}.zip"
+          (cd "$pkg" && zip -q "$GITHUB_WORKSPACE/dist/$zip" ./*)
+          (cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+          unzip -l "dist/$zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: jellyfin-plugin
+          path: dist/
+          if-no-files-found: error
